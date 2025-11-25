@@ -1,0 +1,321 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  /* Fondo claro y suave (ideal para el tema de mascotas) */
+  --color-bg-light: #f3f4f6; /* light gray */
+  /* Colores principales de la marca (cálidos y vibrantes) */
+  --color-brand-primary: #6366f1; /* Indigo */
+  --color-brand-accent: #ec4899; /* Pink/Magenta */
+  
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light; 
+  color: #1f2937;
+  background-color: var(--color-bg-light); 
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 600;
+  color: var(--color-brand-primary); 
+  text-decoration: inherit;
+  transition: color 0.2s;
+}
+a:hover {
+  color: var(--color-brand-accent); 
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center; 
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+  color: #1f2937;
+}
+
+.main-navbar {
+    /* **ESTÁTICO** y con bordes redondeados */
+    background-color: var(--color-indigo-700);
+    color: #fff;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); /* shadow-xl */
+    /* NUEVO: Bordes inferiores redondeados para una apariencia más suave */
+    border-bottom-left-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+}
+
+.main-navbar-nav {
+    /* Estructura Horizontal: H1 a la izquierda, acciones a la derecha */
+    max-width: 64rem; /* Ancho máximo para centrar */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between; /* Clave para izquierda/derecha */
+    align-items: center; 
+}
+
+.nav-logo {
+    font-size: 1.875rem; /* 30px */
+    font-weight: 800; 
+    letter-spacing: 0.05em; 
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* espacio entre el icono y el texto */
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem; /* espacio entre los elementos de la derecha */
+}
+
+.nav-icon {
+    /* MEJORA DE VISIBILIDAD: Usamos un color más claro (Indigo-300/400) */
+    color: #a5b4fc; /* Indigo-300 (Mejor contraste que 200) */
+    font-weight: 600; 
+    font-size: 1.875rem; 
+    transition: color 0.15s ease-in-out;
+}
+.nav-icon:hover {
+    color: #fff;
+}
+
+.nav-logout {
+    /* NUEVO: Clase específica para el botón Salir (mejor contraste) */
+    color: #a5b4fc; /* Indigo-300 */
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.15s ease-in-out;
+}
+.nav-logout:hover {
+    color: #ef4444; /* Rojo para el hover de "Salir" */
+}
+
+
+
+/* Botones con estilo moderno (APLICABLE A TODAS las etiquetas <button>) */
+button {
+  border-radius: 9999px; /* rounded-full / Píldora */
+  border: 1px solid transparent;
+  padding: 0.8em 1.6em; 
+  font-size: 1.05em;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: var(--color-brand-accent); /* Color vibrante para acción */
+  color: white; 
+  cursor: pointer;
+  transition: background-color 0.25s, transform 0.1s;
+}
+button:hover {
+  background-color: #f06292; /* Un tono más oscuro de Pink */
+  transform: translateY(-1px); /* Efecto 3D sutil */
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto rgba(236, 72, 153, 0.5); 
+}
+
+/* Tarjetas de Post y de Contenido General */
+.card, 
+.post-card 
+{
+    padding: 2.5rem; /* p-10 */
+    background-color: white; /* bg-white */
+    border-radius: 2rem; /* rounded-[2rem] */
+    /* Equivalente a shadow-xl */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); 
+    transition: all 0.3s ease-in-out; /* transition duration-300 */
+}
+.card:hover, 
+.post-card:hover {
+    /* Equivalente a shadow-2xl */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Estilo para las imágenes dentro de las tarjetas */
+.post-card img {
+    width: 100%; 
+    max-width: 100%; 
+    border-radius: 1.5rem; 
+    max-height: 400px;
+    object-fit: cover;
+}
+
+/* Estilo para el Avatar de Perfil (usado en feed) */
+.avatar-lg {
+    height: 3.5rem; /* h-14 */
+    width: 3.5rem; /* w-14 */
+    background-color:#ec4899; 
+    border-radius: 9999px; /* rounded-full */
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: white; 
+    font-weight: 800; /* font-extrabold */
+    font-size: 1.25rem; /* text-xl */
+    /* Equivalente a shadow-lg */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); 
+    transition: all 0.2s ease-in-out; 
+}
+.avatar-lg:hover {
+    background-color: #be185d; /* pink-600 */
+    transform: scale(1.05);
+}
+
+/* ---------------------------------------------------------------- */
+/* ESTILOS DE VISTA DE PERFIL (ProfileView.vue) */
+/* ---------------------------------------------------------------- */
+
+.profile-header-card {
+    background-color: white; /* bg-white */
+    border-radius: 3rem; /* rounded-[3rem] */
+    padding: 2.5rem; /* p-10 */
+    /* Equivalente a shadow-2xl */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+/* Media query para md:p-16 (solo en pantallas medianas o más grandes) */
+@media (min-width: 768px) {
+    .profile-header-card {
+        padding: 4rem; /* p-16 */
+    }
+}
+
+.profile-avatar-xl {
+    width: 7rem; /* w-28 */
+    height: 7rem; /* h-28 */
+    background-color: var(--color-pink-400); 
+    border-radius: 9999px; /* rounded-full */
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: white; 
+    font-weight: 800; /* font-extrabold */
+    font-size: 2.25rem; /* text-4xl */
+    margin: 0 auto; /* mx-auto */
+    /* Equivalente a shadow-lg */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border: 4px solid var(--color-pink-200); /* ring-4 ring-pink-200 */
+}
+
+/* Media query para md:w-40 md:h-40 (solo en pantallas medianas o más grandes) */
+@media (min-width: 768px) {
+    .profile-avatar-xl {
+        width: 10rem; /* w-40 */
+        height: 10rem; /* h-40 */
+    }
+}
+
+.profile-stats {
+    display: flex; 
+    justify-content: center; 
+    gap: 2rem; /* space-x-8 */
+    margin-top: 1.5rem; /* mt-6 */
+    border-top: 1px solid var(--color-gray-100); /* border-t border-gray-100 */
+    padding-top: 1rem; /* pt-4 */
+}
+
+.stat-group {
+    text-align: center;
+}
+.stat-value {
+    font-size: 1.5rem; /* text-2xl */
+    font-weight: 700; /* font-bold */
+    color: var(--color-indigo-700); 
+}
+.stat-label {
+    font-size: 0.875rem; /* text-sm */
+    color: var(--color-gray-500); 
+    font-weight: 500; /* font-medium */
+}
+
+.profile-post-grid {
+    display: grid; 
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* grid-cols-2 */
+    gap: 1.5rem; /* gap-6 */
+    margin-top: 2.5rem; /* mt-10 */
+}
+
+/* Media query para md:grid-cols-3 */
+@media (min-width: 768px) {
+    .profile-post-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.profile-post-item {
+    border-radius: 0.75rem; /* rounded-xl */
+    overflow: hidden; 
+    /* Equivalente a shadow-md */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); 
+    transition: all 0.3s ease-in-out; /* transition duration-300 */
+}
+.profile-post-item:hover {
+    /* Equivalente a hover:shadow-xl hover:scale-[1.02] */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    transform: scale(1.02);
+}
+.profile-post-item img {
+    width: 100%; 
+    height: 12rem; /* h-48 */
+    object-fit: cover;
+}
+
+/* ESTILOS DE FORMULARIO (NewPostView.vue, Login/Register) */
+
+.form-card {
+    background-color: white; /* bg-white */
+    padding: 2.5rem; /* p-10 */
+    border-radius: 2rem; /* rounded-[2rem] */
+    /* Equivalente a shadow-xl */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.form-input-field {
+    width: 100%; 
+    border: 1px solid var(--color-gray-300); 
+    border-radius: 0.5rem; /* rounded-lg */
+    /* Equivalente a shadow-sm */
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); 
+    padding: 0.75rem; /* p-3 */
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out; 
+    outline: none; /* Preparamos para el foco */
+}
+
+.form-input-field:focus {
+    border-color: var(--color-brand-accent); 
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.45);
+}
+
+.form-submit-button {
+    width: 100%; 
+    /* El resto del estilo viene del selector global 'button' */
+}
+.form-submit-button:disabled {
+    opacity: 0.5; 
+    cursor: not-allowed; 
+    background-color: #9ca3af; /* gray-400 */
+}
+
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
